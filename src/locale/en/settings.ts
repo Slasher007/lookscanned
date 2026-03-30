@@ -20,5 +20,27 @@ export const settings = {
   scale: 'Resolution',
   yellowish: 'Yellowish',
   brightness: 'Brightness',
-  contrast: 'Contrast'
+  contrast: 'Contrast',
+  stamp: {
+    label: 'Signatures & Stamps',
+    enable: 'Enable',
+    upload: 'Upload image',
+    opacity: 'Opacity',
+    positionX: 'Position X (%)',
+    positionY: 'Position Y (%)',
+    scale: 'Scale'
+  },
+  watermark: {
+    label: 'Watermark',
+    enable: 'Enable',
+    typeLabel: 'Type',
+    typeText: 'Text',
+    typeImage: 'Image',
+    text: 'Watermark text',
+    upload: 'Upload image',
+    opacity: 'Opacity',
+    fontSize: 'Font size',
+    rotation: 'Rotation (°)'
+  }
 }
+

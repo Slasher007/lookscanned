@@ -14,8 +14,9 @@
           <AreaCustom />
         </n-icon>
       </template>
+
+      <!-- Scan Settings -->
       <n-collapse-item :title="t('settings.settings')" name="Settings">
-        <!-- Scan Settings -->
         <n-space :size="40" style="margin-bottom: 10px">
           <ColorspaceSetting v-model:colorspace="config.colorspace" />
           <BorderSetting v-model:border="config.border" />
@@ -30,6 +31,26 @@
         <NoiseSetting v-model:noise="config.noise" />
         <ScaleSetting v-model:scale="config.scale" />
       </n-collapse-item>
+
+      <!-- Signatures & Stamps -->
+      <n-collapse-item :title="t('settings.stamp.label')" name="Stamp">
+        <template #arrow>
+          <n-icon style="margin-right: 2px">
+            <DrawText20Regular />
+          </n-icon>
+        </template>
+        <StampSetting v-model:stamp="config.stamp" />
+      </n-collapse-item>
+
+      <!-- Watermark -->
+      <n-collapse-item :title="t('settings.watermark.label')" name="Watermark">
+        <template #arrow>
+          <n-icon style="margin-right: 2px">
+            <TextClearFormatting20Regular />
+          </n-icon>
+        </template>
+        <WatermarkSetting v-model:watermark="config.watermark" />
+      </n-collapse-item>
     </n-collapse>
   </n-card>
 </template>
@@ -37,7 +58,7 @@
 <script lang="ts" setup>
 import { NCard, NSpace, NCollapse, NCollapseItem, NIcon } from 'naive-ui'
 import { AreaCustom } from '@vicons/carbon'
-import { ChevronDown12Regular } from '@vicons/fluent'
+import { ChevronDown12Regular, DrawText20Regular, TextClearFormatting20Regular } from '@vicons/fluent'
 
 import BorderSetting from './settings/BorderSetting.vue'
 import RotateSetting from './settings/RotateSetting.vue'
@@ -49,6 +70,8 @@ import ScaleSetting from './settings/ScaleSetting.vue'
 import BrightnessSetting from './settings/BrightnessSetting.vue'
 import YellowishSetting from './settings/YellowishSetting.vue'
 import ContrastSetting from './settings/ContrastSetting.vue'
+import StampSetting from './settings/StampSetting.vue'
+import WatermarkSetting from './settings/WatermarkSetting.vue'
 
 import type { ScanConfig } from '@/utils/scan-renderer'
 import { useI18n } from 'vue-i18n'
